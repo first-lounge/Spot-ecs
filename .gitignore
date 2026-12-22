@@ -31,6 +31,8 @@ build/
 !config/*.yml
 !infra/**/*.yaml
 !infra/**/*.yml
+!.github/**/*.yml
+!.github/**/*.yaml
 
 
 ### Maven ###

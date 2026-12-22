@@ -60,4 +60,14 @@ tasks.withType(Checkstyle) {
         xml.required = true
         html.required = true
     }
+
+    // 변경된 파일만 checkstyle 검사
+    if (project.hasProperty('changedFiles') && project.property('changedFiles').toString().trim()) {
+        // git diff 경로는 레포 루트 기준 → 루트 기준 절대 경로로 바꿔서 파일 단위로 정확히 비교
+        def changedFilesSet = project.property('changedFiles').toString().trim().split('\\s+')
+                .collect { project.rootProject.file(it) }
+                .toSet()
+
+        source = source.filter { file -> changedFilesSet.contains(file.absoluteFile) }
+    }
 }
